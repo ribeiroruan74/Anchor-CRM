@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 247 245; --panel: 255 255 255; --fg: 17 17 19; --mute: 109 111 117; --edge: 228 228 224; --accent: 17 17 19;
+  --ok: 5 150 105; --warn: 217 119 6; --bad: 225 29 72;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: 12 12 14; --panel: 22 22 25; --fg: 238 238 240; --mute: 142 144 152; --edge: 40 40 45; --accent: 238 238 240;
+  --ok: 52 211 153; --warn: 251 191 36; --bad: 251 113 133;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+h1, h2 { text-wrap: balance; }
+button, a, select, input { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-bg font-sans text-fg antialiased; font-feature-settings: "ss01", "cv11"; transition: background-color .3s, color .3s; }
+::selection { background: rgb(var(--fg) / .14); }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--edge)) transparent; }
+:focus-visible { outline: 2px solid rgb(var(--fg) / .55); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .field { @apply h-10 w-full rounded-lg border border-edge bg-panel px-3 text-[14px] text-fg outline-none transition placeholder:text-mute/70 focus:border-fg/40 focus:ring-4 focus:ring-fg/5; }
+  textarea.field { @apply h-auto py-2.5 leading-relaxed; }
+  .btn { @apply inline-flex h-9 select-none items-center justify-center gap-2 rounded-lg border border-edge bg-panel px-3.5 text-[13px] font-medium text-fg transition duration-200 hover:border-fg/30 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply border-transparent bg-fg text-bg hover:border-transparent hover:opacity-90; }
+  .btn-ghost { @apply border-transparent bg-transparent text-mute hover:bg-fg/5 hover:text-fg; }
+  .card { @apply rounded-xl border border-edge bg-panel; box-shadow: 0 1px 2px rgb(0 0 0 / .03), 0 6px 20px -12px rgb(0 0 0 / .06); }
+  [data-theme="dark"] .card { box-shadow: none; }
+  .label { @apply mb-1.5 block text-[12px] font-medium text-mute; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-edge bg-fg/[.02] px-2 py-0.5 text-[11px] font-medium text-mute; }
+  .eyebrow { @apply font-mono text-[10.5px] uppercase tracking-[.16em] text-mute; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

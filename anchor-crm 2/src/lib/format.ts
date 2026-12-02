@@ -1,0 +1,20 @@
+export const brl = (n: number | null | undefined) => { const v = Number(n ?? 0); const d = Number.isInteger(v) ? 0 : 2; return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: d, maximumFractionDigits: d }); };
+export const pct = (n: number) => `${(Math.round(n * 10) / 10).toLocaleString("pt-BR")}%`;
+export const startOfDay = (d = new Date()) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+export const endOfDay = (d = new Date()) => { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; };
+export const addDays = (d: Date, n: number) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+export const monthKey = (d: Date | string) => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; };
+export const monthLabel = (key: string) => { const [y, m] = key.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("pt-BR", { month: "short" }).replace(".", ""); };
+export const fmtDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "") : "—");
+export const fmtDateFull = (d?: string | null) => (d ? new Date(d.length === 10 ? d + "T12:00:00" : d).toLocaleDateString("pt-BR") : "—");
+export const fmtDateTime = (d?: string | null) => (d ? new Date(d).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }).replace(".", "") : "—");
+export const toLocalInput = (d?: string | null) => { if (!d) return ""; const x = new Date(d); const p = (n: number) => String(n).padStart(2, "0"); return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}T${p(x.getHours())}:${p(x.getMinutes())}`; };
+export const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : null);
+export const relDay = (d?: string | null) => {
+  if (!d) return "";
+  const diff = Math.round((startOfDay(new Date(d)).getTime() - startOfDay().getTime()) / 86400000);
+  if (diff === 0) return "Hoje"; if (diff === 1) return "Amanhã"; if (diff === -1) return "Ontem";
+  return diff < 0 ? `${-diff} dias atrás` : `em ${diff} dias`;
+};
+export const digits = (s?: string | null) => (s ?? "").replace(/\D/g, "");
+export const initials = (s: string) => s.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
